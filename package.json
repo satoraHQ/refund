@@ -1,0 +1,23 @@
+{
+  "name": "satora-refund",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Standalone refund page for Satora on-chain Bitcoin swaps. Runs in the browser, talks only to Esplora.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@satora/swap": "^1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@10.18.0"
+}

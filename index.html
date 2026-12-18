@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Refund a Satora on-chain Bitcoin swap from its refund file. Runs entirely in your browser."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Satora swap refund</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8731a'/%3E%3Cpath d='M10 13h9a4 4 0 0 1 0 8h-3' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M13 9l-4 4 4 4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Refund a Bitcoin swap</h1>
+        <p class="lede">
+          Load the refund file you downloaded before paying. If the swap did not
+          complete, this page sends your bitcoin back to an address of your
+          choice once the swap's timelock has passed.
+        </p>
+        <p class="note">
+          Everything runs in this browser. The file never leaves your device;
+          the page only talks to the Esplora block explorer below.
+        </p>
+      </header>
+
+      <section id="step-file" class="card">
+        <h2><span class="num">1</span> Refund file</h2>
+        <label id="drop" class="drop" tabindex="0">
+          <input id="file-input" type="file" accept=".json,application/json" />
+          <span id="drop-text"
+            >Drop <code>satora-refund-….json</code> here, or click to choose</span
+          >
+        </label>
+        <p id="file-error" class="error" hidden></p>
+        <dl id="swap-info" class="facts" hidden></dl>
+      </section>
+
+      <section id="step-chain" class="card" hidden>
+        <h2><span class="num">2</span> Deposit &amp; timelock</h2>
+        <div class="row">
+          <label for="esplora">Esplora API</label>
+          <div class="inline">
+            <input id="esplora" type="url" spellcheck="false" />
+            <button id="check" type="button">Check</button>
+          </div>
+        </div>
+        <p id="chain-error" class="error" hidden></p>
+        <div id="chain-status"></div>
+      </section>
+
+      <section id="step-refund" class="card" hidden>
+        <h2><span class="num">3</span> Refund</h2>
+        <div class="row">
+          <label for="destination">Your Bitcoin address</label>
+          <input
+            id="destination"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="bc1q…"
+          />
+        </div>
+        <div class="row">
+          <label for="fee-rate">Fee rate (sat/vB)</label>
+          <input id="fee-rate" type="number" min="1" step="1" />
+        </div>
+        <button id="review" type="button" class="primary">Review refund</button>
+        <p id="refund-error" class="error" hidden></p>
+        <div id="review-out"></div>
+      </section>
+
+      <footer>
+        Open source:
+        <a href="https://github.com/satoraHQ/refund">github.com/satoraHQ/refund</a>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

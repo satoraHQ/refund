@@ -1,0 +1,29 @@
+{
+  "format": "satora-swap-refund",
+  "version": 1,
+  "exportedAt": "2026-12-18T02:48:09.332Z",
+  "apiUrl": "http://swap.test",
+  "network": "regtest",
+  "swapId": "aaaaaaaa-0000-4000-8000-000000000001",
+  "direction": "btc_to_arkade",
+  "htlcAddress": "bcrt1plyy5zmmhxzmrev935plyu752vv02mj8dv8e0ja47dap5xern8cwqp8va9a",
+  "refundLocktime": 1700000000,
+  "swap": {
+    "keyIndex": 3,
+    "publicKey": "027d10bcfe41703cf61e01bdfe8530a8514ddb6abde70308504d54f105defb49aa",
+    "secretKey": "870f6b7c753f85bab0e11e5071dd3d8a78f9525a3905b0f59d738bd2b743783d",
+    "preimage": "fc0d742d522ce58b5da5df3f4e40220c87bee3805372df76885ca3140e1e955f",
+    "preimageHash": "e00cb6406486334378bbbb9b04adeca34c1aa513ba411344503695aa3b9df8a6",
+    "response": {
+      "id": "aaaaaaaa-0000-4000-8000-000000000001",
+      "direction": "btc_to_arkade",
+      "network": "regtest",
+      "hash_lock": "6ddd3b203626321026e1167e4eec71b0136d2f73",
+      "server_vhtlc_pk": "039c56e8f4bb67442284000ba152c589c03d3e47d3f521f907527eec480672e7e2",
+      "btc_htlc_address": "bcrt1plyy5zmmhxzmrev935plyu752vv02mj8dv8e0ja47dap5xern8cwqp8va9a",
+      "btc_htlc_script_version": 1,
+      "btc_refund_locktime": 1700000000,
+      "btc_fund_txid": null
+    }
+  }
+}
